@@ -11,7 +11,6 @@ function App() {
   const [btntext, setbtntext] = useState("Enable Dark Mode");
   const [searchText, setSearchText] = useState("");
 
-  // Toggle the mode between light and dark
   const togglestyle = () => {
     if (mystyle.color === "black") {
       setmystyle({
@@ -33,7 +32,6 @@ function App() {
     document.body.style.color = mystyle.color;
   }, [mystyle]);
 
-  // Update the search text from Navbar.jsx
   const handleSearch = (text) => {
     setSearchText(text);
   };

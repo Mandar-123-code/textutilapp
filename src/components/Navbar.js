@@ -6,18 +6,23 @@ export default function Navbar(props) {
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    props.onSearch(searchInput); // ✅ Correct function name
+    props.onSearch(searchInput);
+  };
+
+  const navbarStyle = {
+    backgroundColor:"#cacaccff",
+    color: props.mode === "dark" ? "white" : "black",
+    transition: "0.3s ease",
   };
 
   return (
-    <nav
-      className={`navbar navbar-expand-lg navbar-${props.mystyle.backgroundColor} bg-${props.mystyle.backgroundColor}`}
-      style={props.mystyle}
-    >
-      <div className="container-fluid" style={props.mystyle}>
-        <a className="navbar-brand" href="/" style={props.mystyle}>
+    <nav className="navbar navbar-expand-lg" style={navbarStyle}>
+      <div className="container-fluid">
+
+        <a className="navbar-brand" href="/" style={{ color: "blue",fontWeight:"bold" }}>
           {props.title}
         </a>
+
         <button
           className="navbar-toggler"
           type="button"
@@ -29,42 +34,27 @@ export default function Navbar(props) {
         >
           <span className="navbar-toggler-icon"></span>
         </button>
-        <div
-          className="collapse navbar-collapse"
-          id="navbarSupportedContent"
-          style={props.mystyle}
-        >
-          <ul className="navbar-nav me-auto mb-2 mb-lg-0" style={props.mystyle}>
-            <li className="nav-item">
-              <a
-                className="nav-link active"
-                aria-current="page"
-                href="/"
-                style={props.mystyle}
-              >
-                Home
-              </a>
-            </li>
-            <li className="nav-item">
-              <a className="nav-link active " href="/" style={props.mystyle}>
-                {props.aboutText}
-              </a>
-            </li>
-          </ul>
+
+        <div className="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
           <form className="d-flex" role="search" onSubmit={handleSearchSubmit}>
             <input
               className="form-control me-2"
               type="search"
-              placeholder="Search text to highlight in the preview"
+              placeholder="Search text to highlight..."
               aria-label="Search"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
+              style={{
+                backgroundColor:"white",
+                color: navbarStyle.color,
+                border:"1px solid #ced4da",
+              }}
             />
             <button className="btn btn-primary" type="submit">
               Search
             </button>
           </form>
-          </div>
+        </div>
 
       </div>
     </nav>
@@ -73,10 +63,11 @@ export default function Navbar(props) {
 
 Navbar.propTypes = {
   title: PropTypes.string.isRequired,
-  aboutText: PropTypes.string.isRequired,
   onSearch: PropTypes.func.isRequired,
+  mode: PropTypes.string.isRequired,
 };
+
 Navbar.defaultProps = {
-  title: "set title here",
-  aboutText: "About text here",
+  title: "Set title here",
+  mode: "light",
 };

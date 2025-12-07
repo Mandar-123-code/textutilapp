@@ -42,7 +42,7 @@
 }
 
 mark {
-  background-color: #ffc107; /* Bootstrap warning yellow */
+  background-color: #ffc107;
   padding: 0 3px;
   border-radius: 2px;
 }
